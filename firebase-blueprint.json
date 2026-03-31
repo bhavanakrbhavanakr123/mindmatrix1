@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and fitness stats",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "badges": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email"]
+    },
+    "Challenge": {
+      "title": "Challenge",
+      "description": "A fitness challenge created by a user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string", "enum": ["pushups", "running", "walking", "plank", "custom"] },
+        "goalValue": { "type": "number" },
+        "unit": { "type": "string" },
+        "durationDays": { "type": "number" },
+        "startDate": { "type": "string", "format": "date-time" },
+        "creatorUid": { "type": "string" },
+        "participantCount": { "type": "number" },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "goalValue", "unit", "durationDays", "startDate", "creatorUid"]
+    },
+    "Participant": {
+      "title": "Participant",
+      "description": "A user participating in a challenge",
+      "type": "object",
+      "properties": {
+        "challengeId": { "type": "string" },
+        "userUid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "currentProgress": { "type": "number" },
+        "isCompleted": { "type": "boolean" }
+      },
+      "required": ["challengeId", "userUid", "joinedAt"]
+    },
+    "ProgressLog": {
+      "title": "ProgressLog",
+      "description": "Daily progress entry for a user in a challenge",
+      "type": "object",
+      "properties": {
+        "challengeId": { "type": "string" },
+        "userUid": { "type": "string" },
+        "date": { "type": "string" },
+        "value": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["challengeId", "userUid", "date", "value", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/challenges/{challengeId}": {
+      "schema": "Challenge",
+      "description": "Fitness challenges"
+    },
+    "/challenges/{challengeId}/participants/{userId}": {
+      "schema": "Participant",
+      "description": "Users joined in a specific challenge"
+    },
+    "/challenges/{challengeId}/logs/{logId}": {
+      "schema": "ProgressLog",
+      "description": "Daily logs for a challenge"
+    }
+  }
+}
